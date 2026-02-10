@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sex Jone - Stream Your Favorites</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        /* Custom scrollbar for webkit browsers */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .main-content { padding-bottom: 80px; /* Space for fixed nav bar */ }
+        .page { display: none; }
+        .page.active { display: block; }
+        .category-grid-item {
+            background-image: linear-gradient(to top right, #1e40af, #3b82f6);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <div id="app-container" class="max-w-4xl mx-auto">
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Home Page -->
+            <div id="home-page" class="page active p-4">
+                <header class="flex justify-between items-center mb-6">
+                    <!-- নাম পরিবর্তন করা হয়েছে এখানে -->
+                    <h1 class="text-3xl font-bold text-white">Sex <span class="text-blue-500">Jone</span></h1>
+                    <i class="fas fa-bell text-xl text-gray-400"></i>
+                </header>
+                
+                <!-- Banner Carousel -->
+                <div id="banner-carousel" class="relative w-full h-48 md:h-64 rounded-xl overflow-hidden mb-8 shadow-lg">
+                    <!-- Banners will be injected here -->
+                </div>
+
+                <!-- Movie Carousels by Category -->
+                <div id="movie-carousels-container">
+                    <!-- Categories and movies will be injected here -->
+                </div>
+            </div>
+
+            <!-- Search Page -->
+            <div id="search-page" class="page p-4">
+                <h2 class="text-2xl font-bold mb-4">Search Movies</h2>
+                <div class="relative">
+                    <input type="text" id="search-input" class="w-full bg-slate-800 text-white rounded-lg p-3 pl-10 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Search for a movie...">
+                    <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                </div>
+                <div id="search-results" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6">
+                    <!-- Search results will be injected here -->
+                </div>
+            </div>
+
+            <!-- Categories Page -->
+            <div id="categories-page" class="page p-4">
+                <h2 class="text-2xl font-bold mb-4">All Categories</h2>
+                <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Categories will be injected here -->
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="page p-4">
+                <h2 class="text-2xl font-bold mb-6">Profile</h2>
+                
+                <!-- Logged In View -->
+                <div id="logged-in-view" class="hidden text-center">
+                    <i class="fas fa-user-circle text-6xl text-blue-500 mb-4"></i>
+                    <p class="text-lg mb-2">Welcome back!</p>
+                    <p id="user-email" class="text-gray-400 mb-6"></p>
+                    <button id="logout-btn" class="w-full bg-red-600 hover:bg-red-700 rounded-lg p-3 font-semibold">Logout</button>
+                </div>
+
+                <!-- Auth Forms View -->
+                <div id="auth-forms-view">
+                    <div id="login-container">
+                        <form id="login-form" class="bg-slate-800 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-4">Login</h3>
+                            <input type="email" id="login-email" class="w-full bg-slate-700 rounded p-3 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Email" required>
+                            <input type="password" id="login-password" class="w-full bg-slate-700 rounded p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Password" required>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 rounded-lg p-3 font-semibold">Login</button>
+                        </form>
+                        <p class="text-center text-sm text-gray-400 mt-4">
+                            Don't have an account? <button id="show-signup-btn" class="font-semibold text-blue-500 hover:underline focus:outline-none">Sign Up</button>
+                        </p>
+                    </div>
+
+                    <div id="signup-container" class="hidden">
+                        <form id="signup-form" class="bg-slate-800 p-6 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-4">Sign Up</h3>
+                            <input type="email" id="signup-email" class="w-full bg-slate-700 rounded p-3 mb-3 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Email" required>
+                            <input type="password" id="signup-password" class="w-full bg-slate-700 rounded p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Password (min. 6 characters)" required>
+                            <button type="submit" class="w-full bg-gray-600 hover:bg-gray-700 rounded-lg p-3 font-semibold">Create Account</button>
+                        </form>
+                        <p class="text-center text-sm text-gray-400 mt-4">
+                            Already have an account? <button id="show-login-btn" class="font-semibold text-blue-500 hover:underline focus:outline-none">Login</button>
+                        </p>
+                    </div>
+                </div>
+                 <p id="auth-error" class="text-red-500 mt-4 text-center"></p>
+            </div>
+
+            <!-- Movie Details Page -->
+            <div id="movie-details-page" class="page">
+                <div id="movie-details-content" class="relative">
+                    <!-- Content will be injected here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-4xl mx-auto h-20 bg-slate-800/80 backdrop-blur-sm border-t border-slate-700 shadow-t-lg">
+            <div class="flex justify-around items-center h-full">
+                <button data-page="home-page" class="nav-btn text-blue-500 flex flex-col items-center">
+                    <i class="fas fa-home text-2xl"></i>
+                    <span class="text-xs mt-1">Home</span>
+                </button>
+                <button data-page="search-page" class="nav-btn text-gray-400 flex flex-col items-center">
+                    <i class="fas fa-search text-2xl"></i>
+                    <span class="text-xs mt-1">Search</span>
+                </button>
+                <button data-page="categories-page" class="nav-btn text-gray-400 flex flex-col items-center">
+                    <i class="fas fa-th-large text-2xl"></i>
+                    <span class="text-xs mt-1">Categories</span>
+                </button>
+                <button data-page="profile-page" class="nav-btn text-gray-400 flex flex-col items-center">
+                    <i class="fas fa-user text-2xl"></i>
+                    <span class="text-xs mt-1">Profile</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+    <script>
+        // --- FIREBASE CONFIGURATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyDjc5Z8FJ5LM_IkgOise8gCtrr_TNLNQzE",
+            authDomain: "virtualmove9.firebaseapp.com",
+            databaseURL: "https://virtualmove9-default-rtdb.firebaseio.com",
+            projectId: "virtualmove9",
+            storageBucket: "virtualmove9.firebasestorage.app",
+            messagingSenderId: "704938763628",
+            appId: "1:704938763628:web:16ac42b2344bee4179ff49",
+            measurementId: "G-KFC91GMPSV"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+
+        // --- GLOBAL STATE ---
+        let allMovies = {};
+        let allCategories = {};
+        let currentBannerIndex = 0;
+        let bannerInterval;
+
+        // --- UI ELEMENTS ---
+        const pages = document.querySelectorAll('.page');
+        const navBtns = document.querySelectorAll('.nav-btn');
+
+        // --- SPA NAVIGATION ---
+        const showPage = (pageId) => {
+            pages.forEach(page => {
+                page.classList.toggle('active', page.id === pageId);
+            });
+            navBtns.forEach(btn => {
+                btn.classList.toggle('text-blue-500', btn.dataset.page === pageId);
+                btn.classList.toggle('text-gray-400', btn.dataset.page !== pageId);
+            });
+            window.scrollTo(0, 0);
+        };
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => showPage(btn.dataset.page));
+        });
+        
+        // --- AUTH UI ELEMENTS ---
+        const loggedInView = document.getElementById('logged-in-view');
+        const authFormsView = document.getElementById('auth-forms-view');
+        const userEmailEl = document.getElementById('user-email');
+        const authErrorEl = document.getElementById('auth-error');
+        const loginContainer = document.getElementById('login-container');
+        const signupContainer = document.getElementById('signup-container');
+        const showSignupBtn = document.getElementById('show-signup-btn');
+        const showLoginBtn = document.getElementById('show-login-btn');
+
+        // --- AUTHENTICATION LOGIC ---
+        auth.onAuthStateChanged(user => {
+            authErrorEl.textContent = '';
+            if (user) {
+                loggedInView.classList.remove('hidden');
+                authFormsView.classList.add('hidden');
+                userEmailEl.textContent = user.email;
+            } else {
+                loggedInView.classList.add('hidden');
+                authFormsView.classList.remove('hidden');
+                userEmailEl.textContent = '';
+                signupContainer.classList.add('hidden');
+                loginContainer.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            auth.createUserWithEmailAndPassword(email, password)
+                .catch(error => authErrorEl.textContent = error.message);
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            auth.signInWithEmailAndPassword(email, password)
+                .catch(error => authErrorEl.textContent = error.message);
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            auth.signOut();
+        });
+
+        showSignupBtn.addEventListener('click', () => {
+            loginContainer.classList.add('hidden');
+            signupContainer.classList.remove('hidden');
+            authErrorEl.textContent = '';
+        });
+
+        showLoginBtn.addEventListener('click', () => {
+            signupContainer.classList.add('hidden');
+            loginContainer.classList.remove('hidden');
+            authErrorEl.textContent = '';
+        });
+
+        // --- DATA FETCHING AND RENDERING ---
+
+        const renderBanners = (banners) => {
+            const container = document.getElementById('banner-carousel');
+            if (!banners || Object.keys(banners).length === 0) return;
+            container.innerHTML = '';
+            const bannerIds = Object.keys(banners);
+
+            bannerIds.forEach((key, index) => {
+                if (banners[key] && banners[key].imageUrl) {
+                    const bannerEl = document.createElement('img');
+                    bannerEl.src = banners[key].imageUrl;
+                    bannerEl.className = `absolute w-full h-full object-cover transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`;
+                    container.appendChild(bannerEl);
+                }
+            });
+
+            const bannerImages = container.querySelectorAll('img');
+            if (bannerImages.length > 1) {
+                if(bannerInterval) clearInterval(bannerInterval);
+                bannerInterval = setInterval(() => {
+                    bannerImages[currentBannerIndex].classList.remove('opacity-100');
+                    currentBannerIndex = (currentBannerIndex + 1) % bannerImages.length;
+                    bannerImages[currentBannerIndex].classList.add('opacity-100');
+                }, 5000);
+            }
+        };
+
+        const renderHomePage = () => {
+            const container = document.getElementById('movie-carousels-container');
+            container.innerHTML = '';
+            
+            const categoryIds = Object.keys(allCategories);
+            
+            categoryIds.forEach(catId => {
+                const category = allCategories[catId];
+                if (!category || !category.name) return;
+
+                const moviesInCategory = Object.entries(allMovies).filter(([id, movie]) => movie.category === category.name);
+
+                if (moviesInCategory.length > 0) {
+                    const section = document.createElement('div');
+                    section.className = 'mb-8';
+                    let moviesHTML = '';
+                    moviesInCategory.forEach(([movieId, movie]) => {
+                        if (movie && movie.posterUrl) {
+                            moviesHTML += `
+                                <div class="flex-shrink-0 w-32 md:w-40 mr-4 cursor-pointer" onclick="showMovieDetails('${movieId}')">
+                                    <img src="${movie.posterUrl}" alt="${movie.title}" class="w-full h-48 md:h-60 object-cover rounded-lg shadow-md hover:scale-105 transition-transform duration-300">
+                                </div>`;
+                        }
+                    });
+
+                    section.innerHTML = `
+                        <h2 class="text-xl font-bold mb-4">${category.name}</h2>
+                        <div class="flex overflow-x-auto pb-4 no-scrollbar">
+                            ${moviesHTML}
+                        </div>`;
+                    container.appendChild(section);
+                }
+            });
+        };
+
+        const showMovieDetails = (movieId) => {
+            if (!movieId) return;
+            const movie = allMovies[movieId];
+            if (!movie) return;
+
+            const contentEl = document.getElementById('movie-details-content');
+            const posterUrl = movie.posterUrl || 'https://via.placeholder.com/400x600?text=No+Image';
+            
+            contentEl.innerHTML = `
+                <div class="h-80 md:h-96 w-full relative">
+                    <img src="${posterUrl}" class="w-full h-full object-cover object-top absolute">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                    <button onclick="history.back()" class="absolute top-4 left-4 bg-black/50 w-10 h-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                <div class="p-4 -mt-20 relative z-10">
+                    <h2 class="text-3xl font-bold">${movie.title || 'Untitled'}</h2>
+                    <div class="flex items-center space-x-4 text-gray-400 my-2">
+                        <span>${movie.year || 'N/A'}</span>
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span>${movie.rating || 'N/A'}</span>
+                        </div>
+                    </div>
+                    <a href="${movie.watchLink || '#'}" target="_blank" class="block w-full text-center bg-blue-600 hover:bg-blue-700 rounded-lg p-3 font-semibold my-4">
+                        <i class="fas fa-play mr-2"></i> Watch Now
+                    </a>
+                    <p class="text-gray-300 leading-relaxed">${movie.description || 'No description available.'}</p>
+                    <h3 class="text-lg font-semibold mt-4 mb-2">Cast</h3>
+                    <p class="text-gray-400">${movie.cast || 'N/A'}</p>
+                </div>
+            `;
+            showPage('movie-details-page');
+        };
+
+        const searchInput = document.getElementById('search-input');
+        const searchResultsContainer = document.getElementById('search-results');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            if (searchTerm.length < 2) {
+                searchResultsContainer.innerHTML = '<p class="col-span-full text-center text-gray-400">Enter at least 2 characters to search.</p>';
+                return;
+            }
+
+            const results = Object.entries(allMovies).filter(([id, movie]) => 
+                movie.title && movie.title.toLowerCase().includes(searchTerm)
+            );
+
+            if (results.length > 0) {
+                searchResultsContainer.innerHTML = results.map(([movieId, movie]) => {
+                    if (movie && movie.posterUrl) {
+                        return `
+                        <div class="cursor-pointer" onclick="showMovieDetails('${movieId}')">
+                            <img src="${movie.posterUrl}" alt="${movie.title}" class="w-full h-auto object-cover rounded-lg shadow-md">
+                        </div>`;
+                    }
+                    return '';
+                }).join('');
+            } else {
+                searchResultsContainer.innerHTML = '<p class="col-span-full text-center text-gray-400">No movies found.</p>';
+            }
+        });
+        
+        const renderCategoriesPage = () => {
+            const container = document.getElementById('categories-grid');
+            const icons = ['fa-film', 'fa-laugh-beam', 'fa-skull-crossbones', 'fa-heart', 'fa-space-shuttle', 'fa-mask', 'fa-question-circle'];
+            let iconIndex = 0;
+
+            container.innerHTML = Object.values(allCategories).map(cat => {
+                if (!cat || !cat.name) return '';
+                const iconClass = icons[iconIndex % icons.length];
+                iconIndex++;
+                return `
+                    <div class="category-grid-item flex flex-col items-center justify-center p-6 rounded-lg shadow-lg text-center cursor-pointer">
+                        <i class="fas ${iconClass} text-4xl mb-3"></i>
+                        <span class="font-semibold text-lg">${cat.name}</span>
+                    </div>`;
+            }).join('');
+        };
+
+        const loadInitialData = () => {
+            db.ref('banners').on('value', snapshot => renderBanners(snapshot.val()));
+            db.ref('categories').on('value', snapshot => {
+                allCategories = snapshot.val() || {};
+                renderCategoriesPage();
+                if (Object.keys(allMovies).length > 0) renderHomePage();
+            });
+            db.ref('movies').on('value', snapshot => {
+                allMovies = snapshot.val() || {};
+                if (Object.keys(allCategories).length > 0) renderHomePage();
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home-page');
+            loadInitialData();
+        });
+    </script>
+</body>
+</html>
